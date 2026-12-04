@@ -17,6 +17,7 @@ const DATA_KEY = 'mdb.ripple';
 const CLASSNAME_RIPPLE = 'ripple-surface';
 const CLASSNAME_RIPPLE_WAVE = 'ripple-wave';
 const CLASSNAME_RIPPLE_WRAPPER = 'input-wrapper';
+const CLASSNAME_STRETCHED_LINK = 'stretched-link';
 const SELECTOR_BTN = '.btn';
 const SELECTOR_COMPONENT = [SELECTOR_BTN, `[data-mdb-${NAME}-init]`];
 
@@ -67,7 +68,9 @@ class Ripple extends BaseComponent {
     this._options = this._getConfig(options);
 
     if (this._element) {
-      Manipulator.addClass(this._element, CLASSNAME_RIPPLE);
+      if (!Manipulator.hasClass(this._element, CLASSNAME_STRETCHED_LINK)) {
+        Manipulator.addClass(this._element, CLASSNAME_RIPPLE);
+      }
       Manipulator.setDataAttribute(this._element, `${this.constructor.NAME}-initialized`, true);
       bindCallbackEventsIfNeeded(this.constructor);
     }
@@ -108,6 +111,10 @@ class Ripple extends BaseComponent {
         this._element = SelectorEngine.closest(event.target, selector);
       }
     });
+
+    if (Manipulator.hasClass(this._element, CLASSNAME_STRETCHED_LINK)) {
+      return;
+    }
 
     const dataAttributes = Manipulator.getDataAttributes(this._element);
     if (this._element.classList.contains('btn') && dataAttributes.rippleInit === false) {
@@ -174,7 +181,7 @@ class Ripple extends BaseComponent {
   }
 
   _createRipple(event) {
-    if (this._element === null) {
+    if (this._element === null || Manipulator.hasClass(this._element, CLASSNAME_STRETCHED_LINK)) {
       return;
     }
 

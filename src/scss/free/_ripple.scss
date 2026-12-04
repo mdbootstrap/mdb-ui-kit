@@ -9,6 +9,15 @@
   overflow: visible;
 }
 
+.ripple-surface.stretched-link {
+  position: static;
+  overflow: visible;
+
+  .ripple-wave {
+    display: none;
+  }
+}
+
 .ripple-wave {
   --#{$prefix}ripple-wave-cubicBezier: #{$ripple-wave-cubicBezier};
   --#{$prefix}ripple-wave-border-radius: #{$ripple-wave-border-radius};
