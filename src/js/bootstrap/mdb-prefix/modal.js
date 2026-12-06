@@ -354,7 +354,7 @@ class Modal extends BaseComponent {
 //     })
 //   })
 
-//   // avoid conflict when clicking moddal toggler while another one is open
+//   // avoid conflict when clicking modal toggler while another one is open
 //   const allreadyOpenedModals = SelectorEngine.find(OPEN_SELECTOR);
 //   allreadyOpenedModals.forEach((modal) => {
 //     if (!modal.classList.contains('modal-non-invasive-show')) {

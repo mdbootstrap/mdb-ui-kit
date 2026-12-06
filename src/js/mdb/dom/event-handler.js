@@ -331,7 +331,7 @@ const EventHandler = {
       });
     }
 
-    // merge custom informations in our event
+    // merge custom information in our event
     if (typeof args !== 'undefined') {
       Object.keys(args).forEach((key) => {
         Object.defineProperty(evt, key, {
